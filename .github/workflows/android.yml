@@ -177,7 +177,7 @@ jobs:
       - name: Guardar el .aab
         uses: actions/upload-artifact@v4
         with:
-          name: brotes-${{ steps.ver.outputs.code }}${{ steps.firma.outputs.real == 'true' && '' || '-clave-temporal' }}
+          name: brotes-${{ steps.ver.outputs.code }}${{ steps.firma.outputs.real != 'true' && '-clave-temporal' || '' }}
           path: build/brotes.aab
           retention-days: 30
 
@@ -193,4 +193,5 @@ jobs:
 
       - name: Aviso si no se subió
         if: (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')) && (steps.firma.outputs.real != 'true' || env.PLAY_JSON == '')
-        run: echo "::warning::No se subió a Google Play: faltan los secretos de firma o PLAY_SERVICE_ACCOUNT_JSON. El .aab quedó en Artefactos."
+        run: |
+          echo "::warning::No se subió a Google Play. Faltan los secretos de firma o PLAY_SERVICE_ACCOUNT_JSON. El .aab quedó en Artifacts."

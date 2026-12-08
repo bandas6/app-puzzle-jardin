@@ -31,6 +31,8 @@ Si además defines la variable `SHOT_DIR` con una carpeta, guarda capturas en el
 
 ## Publicar en Google Play
 
+> **Automático:** el repositorio trae un flujo de GitHub Actions que prueba el juego, compila el `.aab` y lo sube a Play Console. La configuración paso a paso está en `PUBLICAR.md`. Abajo están los pasos para hacerlo a mano desde tu computadora (necesarios al menos para la primera versión).
+
 ### 1. Preparar Godot para Android (una sola vez)
 
 1. Instala **JDK 17** y el **Android SDK** (lo más fácil es instalar Android Studio). Usa las versiones de SDK y Build-Tools que pide la guía oficial: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html
