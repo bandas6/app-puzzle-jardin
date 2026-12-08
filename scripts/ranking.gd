@@ -16,7 +16,8 @@ var _pending_show := false
 
 
 func _ready() -> void:
-	native = Engine.has_singleton("GodotPlayGameServices")
+	# Sin ID de tabla configurado no se inicia Play Juegos (ver MONETIZACION.md).
+	native = Engine.has_singleton("GodotPlayGameServices") and AdsConfig.LEADERBOARD_TOTAL != ""
 	if not native:
 		return
 	var gpgs := get_node_or_null("/root/GodotPlayGameServices")

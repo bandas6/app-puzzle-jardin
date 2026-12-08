@@ -41,8 +41,10 @@ class AndroidExportPlugin extends EditorExportPlugin:
 		if id == "":
 			printerr("[{plugin_name}] Export [Game id] is empty.".format({"plugin_name": _plugin_name}))
 			print("Please add your game-id here: [Project > Export > Android > godot_play_game_services/game_id].")
-			return
+			# Brotes: valor de relleno para que el manifiesto compile sin ID (Play Juegos queda desactivado).
+			id = "0"
 
+		DirAccess.make_dir_recursive_absolute("res://android/build/res/values")
 		var file := FileAccess.open("android/build/res/values/strings.xml", FileAccess.WRITE)
 		file.store_string("<?xml version=\"1.0\" encoding=\"utf-8\"?><resources><string translatable=\"false\" name=\"game_services_project_id\">%s</string></resources>" % id)
 		[]
